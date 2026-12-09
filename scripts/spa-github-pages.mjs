@@ -40,6 +40,8 @@ const staticRoutes = [
   'projects/curies-jarvis',
   'projects/cadsmith',
   'projects/rocketsmith',
+  'projects/soft-hydrofoil',
+  'projects/weld-bead-tactile',
 ]
 
 for (const route of staticRoutes) {

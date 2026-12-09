@@ -20,6 +20,8 @@ import CuriesJarvis from '../views/ProjectPages/CuriesJarvis.vue';
 import SkilledVLA from '../views/ProjectPages/SkilledVLA.vue';
 import CADSmith from '../views/ProjectPages/CADSmith.vue';
 import RocketSmith from '../views/ProjectPages/RocketSmith.vue';
+import SoftHydrofoil from '../views/ProjectPages/SoftHydrofoil.vue';
+import WeldBeadTactile from '../views/ProjectPages/WeldBeadTactile.vue';
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -124,6 +126,16 @@ const router = createRouter({
       path: '/projects/rocketsmith',
       name: 'rocketsmith',
       component: RocketSmith,
+    },
+    {
+      path: '/projects/soft-hydrofoil',
+      name: 'soft-hydrofoil',
+      component: SoftHydrofoil,
+    },
+    {
+      path: '/projects/weld-bead-tactile',
+      name: 'weld-bead-tactile',
+      component: WeldBeadTactile,
     },
     // Old LEAP Hand page now lives on as BetaGrasp
     {

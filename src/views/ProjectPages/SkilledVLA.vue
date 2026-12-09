@@ -9,7 +9,7 @@ import teaserVideo from '../../assets/ProjectVideos/SkilledVLA_Teaser.mp4';
   <div class="project-details">
     <BackButton />
     <h1>SkilledVLA @ FieldAI</h1>
-    <div class="paper-badge">PAPER UNDER REVIEW</div>
+    <div class="paper-badge">PREPRINT · ARXIV 2026</div>
 
     <div class="video-container">
       <video
@@ -27,10 +27,16 @@ import teaserVideo from '../../assets/ProjectVideos/SkilledVLA_Teaser.mp4';
     </div>
 
     <p>
-      <strong>SkilledVLA: Integrating Classical Skills into Vision-Language-Action Models</strong>
+      <strong>SkilledVLA: Integrating Classical Skills into Vision-Language-Action Models</strong><br />
+      <span class="paper-authors"><strong>Rumi Loghmani</strong>, Mohamed Kari, Dong-Ki Kim, Y. Isabel Liu, Shayegan Omidshafiei, Abraham George</span>
     </p>
 
+    <div class="paper-links">
+      <a class="external-link" href="https://arxiv.org/abs/2611.41634" target="_blank" rel="noopener">Read the Paper (arXiv)</a>
+    </div>
+
     <div class="project-info">
+      <p><strong>Role:</strong> First Author</p>
       <p><strong>Company:</strong> FieldAI</p>
       <p><strong>Robot:</strong> Unitree G1 Humanoid with Dex1 Grippers</p>
       <p><strong>Tools:</strong> Python, PyTorch, NVIDIA GR00T, SAM, cuRobo, MuJoCo</p>

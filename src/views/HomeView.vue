@@ -14,6 +14,8 @@ import thumbBetaGrasp from '../assets/thumbBetaGrasp.jpg';
 import thumbJarvis from '../assets/thumbJarvis.jpg';
 import thumbCADSmith from '../assets/thumbCADSmith.jpg';
 import thumbRocketSmith from '../assets/thumbRocketSmith.jpg';
+import thumbHydrofoil from '../assets/thumbHydrofoil.jpg';
+import thumbWeldBead from '../assets/thumbWeldBead.jpg';
 import homeImage from '../assets/home image.png';
 import homeImage2 from '../assets/home image 2.png';
 import resumePDF from '../assets/resume/resume.pdf';
@@ -24,14 +26,32 @@ import boozAllenLogo from '../assets/logo/booz-allen-logo.svg';
 
 const showPow = ref(false);
 
+const triggerPow = () => {
+  showPow.value = true;
+  setTimeout(() => showPow.value = false, 1000);
+};
+
+const copyEmail = () => {
+  navigator.clipboard.writeText("rumiqlog@gmail.com").then(() => {
+    alert("Email copied to clipboard!");
+  });
+};
+
+const scholarUrl = 'https://scholar.google.com/citations?user=XfV6HMAAAAAJ&hl=en';
+
 // kinds: any of 'paper' | 'internship' | 'project' (each gets a sticker)
-const projects = [
-  { title: 'SkilledVLA', img: thumbSkilledVLA, route: '/projects/skilled-vla', kinds: ['internship', 'paper'], status: 'Under Review', org: 'FieldAI', orgLogo: fieldAILogo, orgLogoBg: 'dark' },
+const papers = [
+  { title: 'SkilledVLA', img: thumbSkilledVLA, route: '/projects/skilled-vla', kinds: ['internship', 'paper'], status: 'Preprint', org: 'FieldAI', orgLogo: fieldAILogo, orgLogoBg: 'dark' },
   { title: 'BetaGrasp', img: thumbBetaGrasp, route: '/projects/betagrasp', kinds: ['paper'], status: 'Preprint' },
-  { title: "Curie's Jarvis", img: thumbJarvis, route: '/projects/curies-jarvis', kinds: ['paper'], status: 'Preprint' },
-  { title: 'TikTok', img: thumbnail1, route: '/projects/tiktok-work', kinds: ['internship'], org: 'TikTok', orgLogo: tiktokLogo, orgLogoBg: 'dark' },
+  { title: "Curie's Jarvis", subtitle: '(Previously RoboChem)', img: thumbJarvis, route: '/projects/curies-jarvis', kinds: ['paper'], status: 'Preprint' },
   { title: 'CADSmith', img: thumbCADSmith, route: '/projects/cadsmith', kinds: ['paper'], status: 'Preprint' },
   { title: 'RocketSmith', img: thumbRocketSmith, route: '/projects/rocketsmith', kinds: ['paper'], status: 'Preprint' },
+];
+
+const experiences = [
+  { title: 'TikTok', img: thumbnail1, route: '/projects/tiktok-work', kinds: ['internship'], org: 'TikTok', orgLogo: tiktokLogo, orgLogoBg: 'dark' },
+  { title: 'Weld Bead Touch Sensing', img: thumbWeldBead, route: '/projects/weld-bead-tactile', kinds: ['project'] },
+  { title: 'Soft Hydrofoil', img: thumbHydrofoil, route: '/projects/soft-hydrofoil', kinds: ['project'] },
   { title: 'Drive-Free', img: DriveFree1, route: '/projects/drive-free', kinds: ['project'] },
   { title: 'Research', img: thumbnail4, route: '/projects/research-lab', kinds: ['project'] },
   { title: 'Booz Allen', img: thumbnail5, route: '/projects/booz-allen', kinds: ['internship'], org: 'Booz Allen', orgLogo: boozAllenLogo, orgLogoBg: 'light' },
@@ -80,13 +100,39 @@ const projects = [
     <!-- Projects Section -->
     <span id="projects" class="scroll-anchor"></span>
     <section class="projects-section">
-      <div class="section-label stencil-font">EPISODE #1: THE PORTFOLIO</div>
+      <div class="section-header-row">
+        <div class="section-label stencil-font">EPISODE #1: THE PAPERS</div>
+        <a :href="scholarUrl" target="_blank" rel="noopener" class="scholar-link">GOOGLE SCHOLAR →</a>
+      </div>
 
       <div class="projects-grid">
         <ProjectBlock
-          v-for="p in projects"
+          v-for="p in papers"
           :key="p.route"
           :title="p.title"
+          :subtitle="p.subtitle"
+          :imageSrc="p.img"
+          :route="p.route"
+          :kinds="p.kinds"
+          :status="p.status"
+          :org="p.org"
+          :orgLogo="p.orgLogo"
+          :orgLogoBg="p.orgLogoBg"
+        />
+      </div>
+    </section>
+
+    <section class="projects-section">
+      <div class="section-header-row">
+        <div class="section-label stencil-font">EPISODE #2: EXPERIENCES &amp; PROJECTS</div>
+      </div>
+
+      <div class="projects-grid">
+        <ProjectBlock
+          v-for="p in experiences"
+          :key="p.route"
+          :title="p.title"
+          :subtitle="p.subtitle"
           :imageSrc="p.img"
           :route="p.route"
           :kinds="p.kinds"
@@ -155,6 +201,7 @@ const projects = [
         <div class="contact-buttons">
           <a href="https://github.com/rumilog" target="_blank" class="comic-btn">GITHUB</a>
           <a href="https://www.linkedin.com/in/rumilog" target="_blank" class="comic-btn">LINKEDIN</a>
+          <a :href="scholarUrl" target="_blank" rel="noopener" class="comic-btn">GOOGLE SCHOLAR</a>
           <button class="comic-btn action-red" @click="copyEmail">EMAIL ME!</button>
       </div>
     </div>
@@ -399,6 +446,40 @@ const projects = [
 /* Projects */
 .projects-section {
   padding: 60px 0;
+}
+
+.projects-section + .projects-section {
+  padding-top: 0;
+}
+
+.section-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-bottom: 20px;
+}
+
+.section-header-row .section-label {
+  margin-bottom: 0;
+}
+
+.scholar-link {
+  font-family: 'Luckiest Guy', cursive;
+  font-size: 1.1rem;
+  color: black;
+  background: white;
+  border: 3px solid black;
+  box-shadow: 4px 4px 0px black;
+  padding: 6px 14px;
+  text-decoration: none;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.scholar-link:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px black;
 }
 
 .section-label {

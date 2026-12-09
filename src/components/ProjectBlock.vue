@@ -6,7 +6,10 @@
     @mouseleave="isHovered = false"
     ref="projectBlock"
   >
-    <div class="panel-header tag-font">{{ title }}</div>
+    <div class="panel-header tag-font">
+      {{ title }}
+      <span v-if="subtitle" class="panel-subtitle">{{ subtitle }}</span>
+    </div>
     <div class="image-wrapper">
       <img :src="imageSrc" :alt="title" class="panel-image" />
 
@@ -47,6 +50,8 @@ import { ref } from 'vue';
 export default {
   props: {
     title: String,
+    // Small line shown after the title, e.g. a former name
+    subtitle: { type: String, default: '' },
     imageSrc: String,
     route: String,
     // Any of 'paper' | 'internship' | 'project'; each gets its own sticker
@@ -113,6 +118,13 @@ export default {
   padding: 5px 10px;
   border-bottom: 4px solid black;
   margin: -10px -10px 10px -10px;
+}
+
+.panel-subtitle {
+  font-family: 'Luckiest Guy', cursive;
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
 }
 
 .image-wrapper {

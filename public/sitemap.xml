@@ -31,6 +31,16 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://rumiloghmani.com/projects/soft-hydrofoil</loc>
+    <priority>0.8</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://rumiloghmani.com/projects/weld-bead-tactile</loc>
+    <priority>0.8</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://rumiloghmani.com/projects/tiktok-work</loc>
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
