@@ -20,6 +20,10 @@ import homeImage from '../assets/home image.png';
 import homeImage2 from '../assets/home image 2.png';
 import resumePDF from '../assets/resume/resume.pdf';
 import { ref } from 'vue';
+import muralSerpent from '../assets/Murals/mural-serpent.jpg';
+import muralForest from '../assets/Murals/mural-forest.jpg';
+import muralSkatepark from '../assets/Murals/mural-skatepark.jpg';
+import muralRed from '../assets/Murals/mural-red.jpg';
 import fieldAILogo from '../assets/logo/fieldai-logo.svg';
 import tiktokLogo from '../assets/logo/tiktok-icon.png';
 import boozAllenLogo from '../assets/logo/booz-allen-logo.svg';
@@ -38,6 +42,14 @@ const copyEmail = () => {
 };
 
 const scholarUrl = 'https://scholar.google.com/citations?user=XfV6HMAAAAAJ&hl=en';
+const tiktokUrl = 'https://www.tiktok.com/@rumination';
+
+const murals = [
+  { src: muralSerpent, alt: 'Spray-painted mural of a purple serpent on a wooden fence' },
+  { src: muralForest, alt: 'Spray-painted mural of a bird, a deer and jellyfish on a wooden fence' },
+  { src: muralSkatepark, alt: 'Spray-painted panda and green creature on a skatepark ramp at night' },
+  { src: muralRed, alt: 'Spray-painted red and blue mural on a backyard fence' },
+];
 
 // kinds: any of 'paper' | 'internship' | 'project' (each gets a sticker)
 const papers = [
@@ -194,6 +206,70 @@ const experiences = [
       </div>
     </section>
 
+    <!-- Featured / In the wild -->
+    <span id="featured" class="scroll-anchor"></span>
+    <section class="featured-section">
+      <div class="section-header-row">
+        <div class="section-label stencil-font">EPISODE #3: AS SEEN ON</div>
+      </div>
+      <div class="featured-grid">
+        <div class="featured-card ink-border">
+          <div class="featured-tag">FEATURED!</div>
+          <h3 class="featured-title">How CMU Mechanical Engineering is Transforming AI Education</h3>
+          <div class="video-embed">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/5PpXVt5GAa8"
+              title="How Carnegie Mellon's Department of Mechanical Engineering is transforming AI education"
+              loading="lazy"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <p>I talk about the work I've done as a CMU Mechanical Engineering student* in this College of Engineering video.</p>
+          <p class="featured-note">*I'm an MSME-R (M.S. in Mechanical Engineering – Research) student, not MSAIE as the video says. That mix-up wasn't caught in recording.</p>
+          <div class="featured-links">
+            <a href="https://www.meche.engineering.cmu.edu/education/graduate-programs/ai-education.html" target="_blank" rel="noopener" class="featured-link">CMU MechE AI Education →</a>
+            <a href="https://www.youtube.com/watch?v=5PpXVt5GAa8" target="_blank" rel="noopener" class="featured-link">Watch on YouTube →</a>
+          </div>
+        </div>
+
+        <a
+          href="https://engineering.cmu.edu/news-events/news/2026/08/19-rocketsmith.html"
+          target="_blank"
+          rel="noopener"
+          class="featured-card featured-card-link ink-border"
+        >
+          <div class="featured-tag featured-tag-blue">IN THE NEWS!</div>
+          <h3 class="featured-title">Rocket Science Just Got an AI Copilot</h3>
+          <img :src="thumbRocketSmith" alt="A 3D-printed rocket launching" class="featured-image" />
+          <p>CMU College of Engineering news story on RocketSmith, an AI system for designing 3D-printed high-power rockets that I co-authored.</p>
+          <span class="featured-link">Read the article →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Murals -->
+    <span id="murals" class="scroll-anchor"></span>
+    <section class="murals-section">
+      <div class="section-header-row">
+        <div class="section-label stencil-font">BONUS ISSUE: OFF THE CLOCK</div>
+      </div>
+      <p class="murals-intro">When I'm not in the lab, I'm usually holding a spray can. A few of my murals:</p>
+      <div class="murals-grid">
+        <a
+          v-for="m in murals"
+          :key="m.src"
+          :href="m.src"
+          target="_blank"
+          rel="noopener"
+          class="mural-frame"
+        >
+          <img :src="m.src" :alt="m.alt" loading="lazy" class="mural-image" />
+        </a>
+      </div>
+    </section>
+
     <!-- Contact Panel -->
     <section class="contact-section">
       <div class="contact-panel ink-border action-yellow">
@@ -202,6 +278,7 @@ const experiences = [
           <a href="https://github.com/rumilog" target="_blank" class="comic-btn">GITHUB</a>
           <a href="https://www.linkedin.com/in/rumilog" target="_blank" class="comic-btn">LINKEDIN</a>
           <a :href="scholarUrl" target="_blank" rel="noopener" class="comic-btn">GOOGLE SCHOLAR</a>
+          <a :href="tiktokUrl" target="_blank" rel="noopener" class="comic-btn">TIKTOK</a>
           <button class="comic-btn action-red" @click="copyEmail">EMAIL ME!</button>
       </div>
     </div>
@@ -645,6 +722,159 @@ const experiences = [
   font-family: 'Luckiest Guy', cursive;
 }
 
+/* Featured */
+.featured-section,
+.murals-section {
+  margin-top: 60px;
+}
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.featured-card {
+  position: relative;
+  display: block;
+  background: white;
+  padding: 30px 25px 25px;
+  color: black;
+  text-decoration: none;
+}
+
+.featured-card-link {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.featured-card-link:hover {
+  transform: translate(-3px, -3px);
+}
+
+.featured-tag {
+  position: absolute;
+  top: -18px;
+  left: 20px;
+  font-family: 'Bangers', cursive;
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+  background: var(--comic-red);
+  color: white;
+  border: 3px solid black;
+  box-shadow: 3px 3px 0px black;
+  padding: 2px 14px;
+  transform: rotate(-3deg);
+}
+
+.featured-tag-blue {
+  background: var(--comic-blue);
+}
+
+.featured-title {
+  font-family: 'Bangers', cursive;
+  font-size: 1.6rem;
+  letter-spacing: 0.5px;
+  margin: 10px 0 15px;
+}
+
+.video-embed {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 4px solid black;
+  box-shadow: 6px 6px 0px black;
+  background: black;
+  margin-bottom: 15px;
+}
+
+.video-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.featured-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 4px solid black;
+  box-shadow: 6px 6px 0px black;
+  margin-bottom: 15px;
+  display: block;
+}
+
+.featured-card p {
+  font-size: 1rem;
+  line-height: 1.5;
+  margin: 0 0 12px;
+}
+
+.featured-card .featured-note {
+  font-size: 0.85rem;
+  font-style: italic;
+  color: #444;
+}
+
+.featured-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+}
+
+.featured-link {
+  font-family: 'Luckiest Guy', cursive;
+  font-size: 1rem;
+  color: var(--comic-blue);
+  text-decoration: none;
+  border-bottom: 2px solid var(--comic-blue);
+}
+
+.featured-link:hover {
+  color: var(--comic-red);
+  border-color: var(--comic-red);
+}
+
+/* Murals */
+.murals-intro {
+  font-size: 1.15rem;
+  margin: 0 0 25px;
+}
+
+.murals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 30px;
+}
+
+.mural-frame {
+  display: block;
+  background: white;
+  padding: 8px;
+  border: 4px solid black;
+  box-shadow: 8px 8px 0px black;
+  transform: rotate(-1.5deg);
+  transition: transform 0.15s ease;
+}
+
+.mural-frame:nth-child(even) {
+  transform: rotate(1.5deg);
+}
+
+.mural-frame:hover {
+  transform: scale(1.03) rotate(0deg);
+  z-index: 2;
+}
+
+.mural-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
 /* Contact */
 .contact-section {
   margin: 60px 0;
@@ -678,6 +908,11 @@ const experiences = [
 }
 
 @media (max-width: 768px) {
+  .featured-grid {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+
   .comic-page {
     padding: 20px 15px;
   }
