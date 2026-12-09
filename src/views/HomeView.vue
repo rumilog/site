@@ -170,7 +170,7 @@ const experiences = [
               </div>
               <div class="detail-block">
                 <h3>Beyond the Lab</h3>
-                <p>I like building things that actually ship. I've led a team building a low-cost prosthetic hand, worked on creative tools at TikTok, and prototyped assistive tech for people with disabilities. I'm just as happy writing specs and talking to users as I am finetuning a computer vision model.</p>
+                <p>I love building things that make a real impact in the physical world. I've led a team building a low-cost prosthetic hand, worked on creative tools at TikTok, and prototyped assistive tech for people with disabilities. I'm happiest when I get to do both halves of the work: getting my hands dirty on hardware and building the AI that brings it to life.</p>
               </div>
             </div>
             <div class="tech-pills">
